@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USTAZ PORTFOLIO — Мұғалімнің электрондық портфолиосы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        emerald: {
+                            850: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Басып шығару (PDF) стилі */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #preview-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                break-inside: avoid;
+            }
+            .print-banner {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Хабарлама (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-message">Деректер сақталды</span>
+        </div>
+    </div>
+
+    <!-- 1. КІРУ / БАСТАУ ЭКРАНЫ (ONBOARDING) -->
+    <div id="onboarding-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-50 via-sky-50/40 to-emerald-50/30">
+        <div class="max-w-xl w-full bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 sm:p-10 transition-all">
+            <!-- Логотип -->
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-800 to-emerald-700 flex items-center justify-center text-white shadow-lg shadow-sky-900/20">
+                    <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700 block">Педагог платформасы</span>
+                    <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">USTAZ PORTFOLIO</h1>
+                </div>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-3">
+                Кәсіби портфолиоңызды оңай әрі заманауи етіп құрастырыңыз
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-8 leading-relaxed">
+                Аттестацияға, байқауларға немесе жұмысқа орналасуға арналған электрондық портфолио. Бастау үшін аты-жөніңіз бен пәніңізді енгізіңіз.
+            </p>
+
+            <form id="onboarding-form" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Аты-жөніңіз (толық) *</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="start-fullname" required placeholder="Мысалы: Қабиолдина Ақерке Серікқызы" 
+                            class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-600 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Қай пән мұғалімісіз? *</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="start-subject" list="subjects-list" required placeholder="Таңдаңыз немесе жазыңыз..." 
+                            class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-600 focus:bg-white transition-all">
+                        <datalist id="subjects-list">
+                            <option value="Бастауыш сынып мұғалімі">
+                            <option value="Қазақ тілі мен әдебиеті пәні мұғалімі">
+                            <option value="Математика пәні мұғалімі">
+                            <option value="Ағылшын тілі пәні мұғалімі">
+                            <option value="Тарих және құқық негіздері пәні мұғалімі">
+                            <option value="Информатика пәні мұғалімі">
+                            <option value="Физика пәні мұғалімі">
+                            <option value="Химия және биология пәні мұғалімі">
+                            <option value="География пәні мұғалімі">
+                            <option value="Дене шынықтыру пәні мұғалімі">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-sky-800 to-emerald-800 hover:from-sky-900 hover:to-emerald-900 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg shadow-sky-900/20 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                        <span>Портфолио жасауды бастау</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-slate-500">Құрылымын алдын ала көргіңіз келе ме?</span>
+                <button type="button" onclick="loadDemoData()" class="text-xs font-semibold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Дайын үлгімен көру (Демо)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. НЕГІЗГІ ЖҰМЫС КЕҢІСТІГІ (WORKSPACE) -->
+    <div id="workspace-screen" class="hidden min-h-screen flex flex-col">
+        
+        <!-- Жоғарғы басқару панелі (Header) -->
+        <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+                <!-- Сол жақ: Бренд және мұғалім аты -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-800 to-emerald-700 flex items-center justify-center text-white shrink-0">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 id="header-name" class="text-sm font-bold text-slate-900 truncate">Мұғалім аты-жөні</h1>
+                        <p id="header-subject" class="text-xs text-slate-500 truncate">Пәні</p>
+                    </div>
+                </div>
+
+                <!-- Ортаңғы: Режим ауыстырғыш (Анкета / Дайын портфолио) -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+                    <button id="mode-edit-btn" onclick="switchMode('edit')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-sky-900 shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        <span>Анкетаны толтыру</span>
+                    </button>
+                    <button id="mode-preview-btn" onclick="switchMode('preview')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span>Дайын портфолио</span>
+                    </button>
+                </div>
+
+                <!-- Оң жақ: Қосымша батырмалар -->
+                <div class="flex items-center gap-2">
+                    <button onclick="resetToOnboarding()" title="Бастапқы бетке шығу / Жаңадан бастау" class="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- РЕДАКТОР РЕЖИМІ (АНКЕТА ТОЛТЫРУ) -->
+        <main id="editor-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+                
+                <!-- Сол жақ мәзір (Бөлімдер навигациясы) -->
+                <aside class="lg:w-72 shrink-0">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm sticky top-24">
+                        <div class="px-3 py-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Портфолио бөлімдері</span>
+                        </div>
+                        <nav id="tabs-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
+                            <button onclick="switchTab(0)" class="tab-btn active-tab flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-semibold transition-all whitespace-nowrap lg:whitespace-normal bg-sky-50 text-sky-900 border border-sky-200/60">
+                                <span class="w-7 h-7 rounded-lg bg-sky-700 text-white flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                                <span>Негізгі мәліметтер</span>
+                            </button>
+                            <button onclick="switchTab(1)" class="tab-btn flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap lg:whitespace-normal">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                                <span>Нормативтік құжаттар</span>
+                            </button>
+                            <button onclick="switchTab(2)" class="tab-btn flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap lg:whitespace-normal">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                                <span>Әдістемелік қоржын</span>
+                            </button>
+                            <button onclick="switchTab(3)" class="tab-btn flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap lg:whitespace-normal">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+                                <span>Оқушылар жетістігі</span>
+                            </button>
+                            <button onclick="switchTab(4)" class="tab-btn flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap lg:whitespace-normal">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                                <span>Мұғалім жетістіктері</span>
+                            </button>
+                        </nav>
+
+                        <!-- Демо жүктеу және Превьюге өту -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 hidden lg:block">
+                            <button onclick="switchMode('preview')" class="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                                <span>Дайын портфолионы көру</span>
+                            </button>
+                            <button onclick="loadDemoData()" class="w-full py-2 px-4 text-slate-600 hover:text-sky-800 hover:bg-sky-50 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Үлгі деректермен толтыру</span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Оң жақ: Анкета формалары -->
+                <div class="flex-1 min-w-0">
+                    
+                    <!-- 1-БӨЛІМ: НЕГІЗГІ МӘЛІМЕТТЕР (ВИЗИТКА) -->
+                    <section id="tab-0" class="tab-panel bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">1-бөлім</span>
+                                <h2 class="text-xl font-bold text-slate-900">Негізгі мәліметтер (Педагог визиткасы)</h2>
+                            </div>
+                        </div>
+
+                        <!-- Фотосурет жүктеу -->
+                        <div class="mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 p-4 bg-slate-50 rounded-2xl border border-slate-200/60">
+                            <div class="relative w-24 h-24 rounded-2xl overflow-hidden bg-slate-200 border-2 border-white shadow-md shrink-0 flex items-center justify-center">
+                                <img id="edit-photo-preview" src="" alt="Фото" class="w-full h-full object-cover hidden">
+                                <div id="edit-photo-placeholder" class="text-slate-400 flex flex-col items-center">
+                                    <i data-lucide="user" class="w-9 h-9"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm font-bold text-slate-800 mb-1">Педагогтың портреттік фотосуреті</h3>
+                                <p class="text-xs text-slate-500 mb-3">Ресми стильдегі сапалы фотосурет жүктеңіз (JPG, PNG).</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="cursor-pointer bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                        <i data-lucide="upload" class="w-4 h-4 text-sky-700"></i>
+                                        <span>Фото жүктеу</span>
+                                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="removePhoto()" id="remove-photo-btn" class="hidden text-xs font-medium text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition-colors">
+                                        Өшіру
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Аты-жөні *</label>
+                                <input type="text" data-field="fullName" oninput="updateField(this)" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Лауазымы / Пәні *</label>
+                                <input type="text" data-field="subject" oninput="updateField(this)" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Біліктілік санаты</label>
+                                <select data-field="category" onchange="updateField(this)" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                                    <option value="Педагог">Педагог</option>
+                                    <option value="Педагог-модератор">Педагог-модератор</option>
+                                    <option value="Педагог-сарапшы">Педагог-сарапшы</option>
+                                    <option value="Педагог-зерттеуші">Педагог-зерттеуші</option>
+                                    <option value="Педагог-шебер">Педагог-шебер</option>
+                                    <option value="Санатсыз (Жас маман)">Санатсыз (Жас маман)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Педагогикалық еңбек өтілі</label>
+                                <input type="text" data-field="experience" oninput="updateField(this)" placeholder="Мысалы: 5 жыл" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Білімі (Оқу орны, бітірген жылы, мамандығы)</label>
+                                <input type="text" data-field="education" oninput="updateField(this)" placeholder="Мысалы: Жоғары, С. Аманжолов атындағы ШҚУ (2021 ж.), «Бастауыш оқыту педагогикасы мен әдістемесі»" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Жұмыс орны (Мектеп / Мекеме атауы)</label>
+                                <input type="text" data-field="workplace" oninput="updateField(this)" placeholder="Мысалы: №15 орта мектеп КММ" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Қала / Аудан</label>
+                                <input type="text" data-field="city" oninput="updateField(this)" placeholder="Мысалы: Өскемен қаласы" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Байланыс телефоны / Email</label>
+                                <input type="text" data-field="contact" oninput="updateField(this)" placeholder="+7 (777) 123-45-67 / ustaz@mail.kz" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Педагогикалық кредо (Ұран)</label>
+                                <input type="text" data-field="credo" oninput="updateField(this)" placeholder="Мысалы: Әр бала — бір жұлдыз, жарқырауына жәрдем ет!" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Мен туралы (Қысқаша кәсіби сипаттама)</label>
+                                <textarea rows="3" data-field="bio" oninput="updateField(this)" placeholder="Өз педагогикалық ұстанымыңыз, сабақ беруде қолданатын негізгі әдістеріңіз туралы жазыңыз..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-sky-600 outline-none transition-all"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
+                            <button onclick="switchTab(1)" class="bg-sky-800 hover:bg-sky-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <span>Келесі бөлім: Нормативтік құжаттар</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 2-БӨЛІМ: НОРМАТИВТІК ҚҰЖАТТАР ЖӘНЕ БІЛІКТІЛІКТІ АРТТЫРУ -->
+                    <section id="tab-1" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                        <div class="border-b border-slate-100 pb-4 mb-6">
+                            <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">2-бөлім</span>
+                            <h2 class="text-xl font-bold text-slate-900">Нормативтік құжаттар және Біліктілікті арттыру</h2>
+                        </div>
+
+                        <!-- Өзін-өзі жетілдіру тақырыбы -->
+                        <div class="mb-8 bg-sky-50/60 p-5 rounded-2xl border border-sky-100">
+                            <label class="block text-xs font-bold text-sky-900 uppercase tracking-wide mb-2">Өзін-өзі жетілдіру (әдістемелік) тақырыбы</label>
+                            <input type="text" data-field="selfImprovementTopic" oninput="updateField(this)" placeholder="Мысалы: Бастауыш сынып оқушыларының функционалдық сауаттылығын арттыру жолдары" class="w-full px-4 py-2.5 bg-white border border-sky-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none mb-3">
+                            
+                            <label class="block text-xs font-bold text-sky-900 uppercase tracking-wide mb-1.5">Мақсаты мен күтілетін нәтиже</label>
+                            <textarea rows="2" data-field="selfImprovementGoal" oninput="updateField(this)" placeholder="Зерттеу тақырыбының негізгі мақсатын қысқаша сипаттаңыз..." class="w-full px-4 py-2.5 bg-white border border-sky-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none"></textarea>
+                        </div>
+
+                        <!-- Біліктілікті арттыру курстары -->
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Біліктілікті арттыру курстары мен сертификаттар</h3>
+                                    <p class="text-xs text-slate-500">Соңғы 3–5 жылда өткен курстарыңызды қосыңыз</p>
+                                </div>
+                                <button type="button" onclick="addCourse()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Курс қосу</span>
+                                </button>
+                            </div>
+
+                            <div id="courses-list" class="space-y-4">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between">
+                            <button onclick="switchTab(0)" class="text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Артқа</span>
+                            </button>
+                            <button onclick="switchTab(2)" class="bg-sky-800 hover:bg-sky-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <span>Келесі: Әдістемелік қоржын</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 3-БӨЛІМ: ӘДІСТЕМЕЛІК ҚОРЖЫН -->
+                    <section id="tab-2" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">3-бөлім</span>
+                                <h2 class="text-xl font-bold text-slate-900">Әдістемелік қоржын (Сабақ үлгілері мен әзірлемелер)</h2>
+                            </div>
+                            <button type="button" onclick="addMethodical()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors self-start">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Материал қосу</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-slate-500 mb-5">Ашық сабақтар, ҚМЖ, авторлық бағдарламалар, дидактикалық ойындар немесе ғылыми-әдістемелік мақалаларыңызды қосыңыз. Google Drive сілтемесін де тіркеуге болады.</p>
+
+                        <div id="methodical-list" class="space-y-4">
+                            <!-- JS арқылы толтырылады -->
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between">
+                            <button onclick="switchTab(1)" class="text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Артқа</span>
+                            </button>
+                            <button onclick="switchTab(3)" class="bg-sky-800 hover:bg-sky-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <span>Келесі: Оқушылар жетістігі</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 4-БӨЛІМ: ОҚУШЫЛАР ЖЕТІСТІГІ -->
+                    <section id="tab-3" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                        <div class="border-b border-slate-100 pb-4 mb-6">
+                            <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">4-бөлім</span>
+                            <h2 class="text-xl font-bold text-slate-900">Оқушылар жетістігі және Білім сапасы</h2>
+                        </div>
+
+                        <!-- Білім сапасының көрсеткіші -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-amber-50/60 border border-amber-200/70 rounded-2xl">
+                            <div>
+                                <label class="block text-xs font-bold text-amber-900 uppercase tracking-wide mb-1.5">Орташа білім сапасы (%)</label>
+                                <input type="text" data-field="qualityPercent" oninput="updateField(this)" placeholder="Мысалы: 84%" class="w-full px-4 py-2.5 bg-white border border-amber-200 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-amber-900 uppercase tracking-wide mb-1.5">Оқу үлгерімі (%)</label>
+                                <input type="text" data-field="progressPercent" oninput="updateField(this)" placeholder="Мысалы: 100%" class="w-full px-4 py-2.5 bg-white border border-amber-200 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Олимпиада және байқау жеңімпаздары -->
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Олимпиада және байқау жүлдегерлері</h3>
+                                    <p class="text-xs text-slate-500">«Зерде», «Ақбота», «Кенгуру» және пәндік олимпиада жетістіктері</p>
+                                </div>
+                                <button type="button" onclick="addStudentAchievement()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Жетістік қосу</span>
+                                </button>
+                            </div>
+
+                            <div id="students-list" class="space-y-4">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex justify-between">
+                            <button onclick="switchTab(2)" class="text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Артқа</span>
+                            </button>
+                            <button onclick="switchTab(4)" class="bg-sky-800 hover:bg-sky-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+                                <span>Келесі: Мұғалім жетістіктері</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 5-БӨЛІМ: МҰҒАЛІМ ЖЕТІСТІКТЕРІ ЖӘНЕ ТӘРБИЕ ЖҰМЫСЫ -->
+                    <section id="tab-4" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                        <div class="border-b border-slate-100 pb-4 mb-6">
+                            <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">5-бөлім</span>
+                            <h2 class="text-xl font-bold text-slate-900">Мұғалім жетістіктері және Тәрбие жұмысы</h2>
+                        </div>
+
+                        <!-- Мұғалім марапаттары -->
+                        <div class="mb-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Педагог марапаттары мен кәсіби байқаулар</h3>
+                                    <p class="text-xs text-slate-500">Құрмет грамоталары, алғыс хаттар, кәсіби байқау дипломдары</p>
+                                </div>
+                                <button type="button" onclick="addTeacherAward()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Марапат қосу</span>
+                                </button>
+                            </div>
+
+                            <div id="awards-list" class="space-y-4">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </div>
+
+                        <!-- Тәрбие жұмысы -->
+                        <div class="pt-6 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Тәрбие жұмысы («Біртұтас тәрбие» бағдарламасы)</h3>
+                                    <p class="text-xs text-slate-500">Ашық тәрбие сағаттары, ата-аналармен жұмыс және мектепішілік шаралар</p>
+                                </div>
+                                <button type="button" onclick="addUpbringing()" class="bg-sky-700 hover:bg-sky-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Іс-шара қосу</span>
+                                </button>
+                            </div>
+
+                            <div id="upbringing-list" class="space-y-4">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
+                            <button onclick="switchTab(3)" class="text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Артқа</span>
+                            </button>
+                            <button onclick="switchMode('preview')" class="bg-gradient-to-r from-sky-800 to-emerald-800 hover:from-sky-900 hover:to-emerald-900 text-white px-6 py-3 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 transition-all">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                <span>Дайын портфолионы қарау және PDF сақтау</span>
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- ПРЕВЬЮ РЕЖИМІ (ДАЙЫН ПОРТФОЛИО) -->
+        <main id="preview-view" class="hidden flex-1 bg-slate-100/80 py-6 sm:py-10 px-4 sm:px-6">
+            
+            <!-- Әрекеттер панелі (Басып шығару / PDF сақтау) -->
+            <div class="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm no-print">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-sm font-semibold text-slate-700">Портфолио жариялауға және басып шығаруға дайын</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="switchMode('edit')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                        <span>Өңдеуге оралу</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 bg-sky-800 hover:bg-sky-900 text-white rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>PDF ретінде сақтау / Басып шығару</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ПОРТФОЛИО ҚҰЖАТЫ (A4/Веб форматындағы әдемі дизайн) -->
+            <div id="preview-container" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+                
+                <!-- 1. Басты Визитка Баннері -->
+                <div class="print-banner bg-gradient-to-br from-sky-950 via-sky-900 to-emerald-900 text-white p-8 sm:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl"></div>
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 text-center sm:text-left">
+                        <!-- Фото -->
+                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-4 border-white/20 shadow-2xl bg-sky-800 shrink-0 flex items-center justify-center">
+                            <img id="prev-photo" src="" alt="Педагог фотосы" class="w-full h-full object-cover hidden">
+                            <i id="prev-photo-icon" data-lucide="user" class="w-16 h-16 text-sky-300"></i>
+                        </div>
+
+                        <!-- Аты-жөні және Кредо -->
+                        <div class="flex-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold mb-3">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                <span id="prev-category">Педагог</span>
+                            </div>
+                            <h1 id="prev-fullname" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5">Аты-жөні</h1>
+                            <p id="prev-subject" class="text-base sm:text-lg text-sky-200 font-medium mb-4">Пән мұғалімі</p>
+                            
+                            <blockquote id="prev-credo-box" class="bg-white/10 backdrop-blur-sm border-l-4 border-amber-400 px-4 py-2.5 rounded-r-xl text-sm italic text-sky-50">
+                                «<span id="prev-credo">Педагогикалық кредо</span>»
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Негізгі мәліметтер торы -->
+                <div class="p-6 sm:p-10 space-y-10">
+                    
+                    <section class="print-card">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-400 block mb-1">Жұмыс орны</span>
+                                <span id="prev-workplace" class="text-sm font-bold text-slate-800">—</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-400 block mb-1">Еңбек өтілі</span>
+                                <span id="prev-experience" class="text-sm font-bold text-slate-800">—</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-400 block mb-1">Мекенжайы</span>
+                                <span id="prev-city" class="text-sm font-bold text-slate-800">—</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-400 block mb-1">Байланыс</span>
+                                <span id="prev-contact" class="text-sm font-bold text-slate-800 break-words">—</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-sky-50/50 border border-sky-100 rounded-2xl p-5 space-y-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-800 block mb-1">Білімі</span>
+                                <p id="prev-education" class="text-sm font-medium text-slate-800">—</p>
+                            </div>
+                            <div id="prev-bio-wrapper" class="pt-3 border-t border-sky-100/80">
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-800 block mb-1">Кәсіби сипаттама</span>
+                                <p id="prev-bio" class="text-sm text-slate-700 leading-relaxed">—</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3. Нормативтік құжаттар және Біліктілікті арттыру -->
+                    <section class="print-card">
+                        <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-100">
+                            <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center">
+                                <i data-lucide="file-badge" class="w-4 h-4"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-slate-900">Өзін-өзі жетілдіру және Біліктілікті арттыру</h2>
+                        </div>
+
+                        <div id="prev-self-improvement" class="mb-5 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Әдістемелік зерттеу тақырыбы</span>
+                            <p id="prev-si-topic" class="text-sm font-bold text-slate-900 mb-1">—</p>
+                            <p id="prev-si-goal" class="text-xs text-slate-600">—</p>
+                        </div>
+
+                        <div id="prev-courses-container" class="space-y-3">
+                            <!-- JS арқылы толтырылады -->
+                        </div>
+                    </section>
+
+                    <!-- 4. Әдістемелік қоржын -->
+                    <section class="print-card">
+                        <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-100">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                <i data-lucide="book-marked" class="w-4 h-4"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-slate-900">Әдістемелік қоржын (Сабақ әзірлемелері)</h2>
+                        </div>
+
+                        <div id="prev-methodical-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- JS арқылы толтырылады -->
+                        </div>
+                    </section>
+
+                    <!-- 5. Оқушылар жетістігі -->
+                    <section class="print-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b-2 border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+                                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                                </div>
+                                <h2 class="text-lg font-bold text-slate-900">Оқушылар жетістігі және Білім сапасы</h2>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+                                    Білім сапасы: <span id="prev-quality">—</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                                    Үлгерім: <span id="prev-progress">—</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="prev-students-container" class="space-y-2.5">
+                            <!-- JS арқылы толтырылады -->
+                        </div>
+                    </section>
+
+                    <!-- 6. Мұғалім жетістіктері мен Тәрбие жұмысы -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <section class="print-card">
+                            <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-100">
+                                <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center">
+                                    <i data-lucide="medal" class="w-4 h-4"></i>
+                                </div>
+                                <h2 class="text-lg font-bold text-slate-900">Мұғалім жетістіктері</h2>
+                            </div>
+                            <div id="prev-awards-container" class="space-y-3">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </section>
+
+                        <section class="print-card">
+                            <div class="flex items-center gap-3 mb-4 pb-2 border-b-2 border-slate-100">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                </div>
+                                <h2 class="text-lg font-bold text-slate-900">Тәрбие жұмысы</h2>
+                            </div>
+                            <div id="prev-upbringing-container" class="space-y-3">
+                                <!-- JS арқылы толтырылады -->
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+
+                <!-- Портфолио төменгі колонтитулы -->
+                <div class="bg-slate-50 border-t border-slate-200/80 px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+                    <span>USTAZ PORTFOLIO — Педагогтың электрондық портфолиосы</span>
+                    <span id="prev-date">2026</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Бастапқы деректер құрылымы (State)
+        const STORAGE_KEY = 'ustaz_portfolio_data_v1';
+
+        const defaultState = {
+            isInitialized: false,
+            fullName: '',
+            subject: '',
+            photo: '',
+            category: 'Педагог',
+            experience: '',
+            education: '',
+            workplace: '',
+            city: '',
+            contact: '',
+            credo: '',
+            bio: '',
+            selfImprovementTopic: '',
+            selfImprovementGoal: '',
+            qualityPercent: '',
+            progressPercent: '',
+            courses: [],
+            methodical: [],
+            students: [],
+            awards: [],
+            upbringing: []
+        };
+
+        let state = { ...defaultState };
+        let currentTab = 0;
+
+        // Инициализация
+        window.onload = function() {
+            loadFromStorage();
+            lucide.createIcons();
+            
+            if (state.isInitialized && state.fullName) {
+                showWorkspace();
+            } else {
+                showOnboarding();
+            }
+        };
+
+        // LocalStorage-тен жүктеу
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    state = { ...defaultState, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error('Деректерді оқу қатесі:', e);
+            }
+        }
+
+        // LocalStorage-ке сақтау
+        function saveToStorage(showNotification = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                if (showNotification) {
+                    showToast('Өзгерістер сақталды');
+                }
+            } catch (e) {
+                console.error('Сақтау қатесі:', e);
+            }
+        }
+
+        // Toast хабарлама көрсету
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Кіру формасын өңдеу
+        document.getElementById('onboarding-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('start-fullname').value.trim();
+            const subj = document.getElementById('start-subject').value.trim();
+
+            if (!name || !subj) return;
+
+            state.fullName = name;
+            state.subject = subj;
+            state.isInitialized = true;
+
+            // Бос тізімдерге 1 бастапқы ұяшық қосу
+            if (state.courses.length === 0) addCourse(false);
+            if (state.methodical.length === 0) addMethodical(false);
+            if (state.students.length === 0) addStudentAchievement(false);
+            if (state.awards.length === 0) addTeacherAward(false);
+            if (state.upbringing.length === 0) addUpbringing(false);
+
+            saveToStorage();
+            showWorkspace();
+            showToast('Қош келдіңіз! Анкетаны толтыра аласыз.');
+        });
+
+        // Демо деректермен толтыру
+        function loadDemoData() {
+            state = {
+                isInitialized: true,
+                fullName: 'Қабиолдина Ақерке Серікқызы',
+                subject: 'Бастауыш сынып мұғалімі',
+                photo: '',
+                category: 'Педагог-модератор',
+                experience: '4 жыл',
+                education: 'Жоғары, С. Аманжолов атындағы Шығыс Қазақстан университеті (2022 ж.), «Бастауыш оқыту педагогикасы мен әдістемесі»',
+                workplace: '№17 орта мектебі КММ',
+                city: 'Өскемен қаласы',
+                contact: '+7 (705) 452-18-90 • akerke.ustaz@mail.kz',
+                credo: 'Әр баланың бойындағы дарынды ашу — болашаққа салынған ең үлкен инвестиция.',
+                bio: 'Оқу үдерісінде заманауи цифрлық технологияларды, ойын әдістерін және ұлттық құндылықтарды ұштастыра отырып, бастауыш сынып оқушыларының функционалдық сауаттылығы мен сыни ойлау қабілетін дамытуға басымдық беремін.',
+                selfImprovementTopic: 'Бастауыш сынып оқушыларының оқу сауаттылығын интерактивті әдіс-тәсілдер арқылы дамыту',
+                selfImprovementGoal: 'Сабақ барысында цифрлық платформалар мен деңгейлік тапсырмаларды тиімді қолдану арқылы оқушылардың танымдық қызығушылығын арттыру.',
+                qualityPercent: '86%',
+                progressPercent: '100%',
+                courses: [
+                    {
+                        title: 'Бастауыш сынып мұғалімдерінің кәсіби құзыреттілігін дамыту',
+                        org: '«Өрлеу» БАҰО АҚ',
+                        hours: '80 сағат',
+                        year: '2025'
+                    },
+                    {
+                        title: 'Білім берудегі цифрлық технологиялар және жасанды интеллект құралдары',
+                        org: 'Назарбаев Зияткерлік мектептері ПШО',
+                        hours: '72 сағат',
+                        year: '2024'
+                    }
+                ],
+                methodical: [
+                    {
+                        type: 'Ашық сабақ (ҚМЖ)',
+                        title: '«Түбір мен қосымша» (Қазақ тілі, 3-сынып)',
+                        desc: 'Wordwall және LearningApps платформалары арқылы топтық, жұптық жұмыс түрлері қамтылған үлгілі сабақ жоспары.',
+                        link: 'https://drive.google.com'
+                    },
+                    {
+                        type: 'Авторлық бағдарлама',
+                        title: '«Қызықты логика әлемі» факультативтік курс бағдарламасы',
+                        desc: '2–4 сынып оқушыларының математикалық сауаттылығын арттыруға арналған 34 сағаттық оқу-әдістемелік кешен.',
+                        link: ''
+                    }
+                ],
+                students: [
+                    {
+                        studentName: 'Ермеков Әлихан (4 «А» сынып)',
+                        competition: 'Республикалық «Зерде» зерттеу жобалары байқауы',
+                        result: 'II орын (Облыстық кезең)',
+                        year: '2025'
+                    },
+                    {
+                        studentName: 'Мұратова Айзере (3 «Б» сынып)',
+                        competition: '«Ақбота» зияткерлік олимпиадасы',
+                        result: 'I дәрежелі диплом',
+                        year: '2025'
+                    },
+                    {
+                        studentName: 'Серікқазы Нұрасыл (4 «А» сынып)',
+                        competition: '«Кенгуру — математика барлығы үшін» халықаралық байқауы',
+                        result: 'I орын',
+                        year: '2024'
+                    }
+                ],
+                awards: [
+                    {
+                        title: '«Үздік бастауыш сынып мұғалімі» қалалық байқауы',
+                        issuer: 'Өскемен қаласының білім бөлімі',
+                        result: 'I орын',
+                        year: '2025'
+                    },
+                    {
+                        title: 'Жас ұрпақты оқыту мен тәрбиелеудегі жетістіктері үшін Құрмет грамотасы',
+                        issuer: 'ШҚО Білім басқармасы',
+                        result: 'Құрмет грамотасы',
+                        year: '2024'
+                    }
+                ],
+                upbringing: [
+                    {
+                        title: '«Ұлттық құндылық — ұлт қазынасы» ашық тәрбие сағаты',
+                        desc: '«Біртұтас тәрбие» бағдарламасы аясында ата-аналардың қатысуымен өткізілген танымдық іс-шара.',
+                        year: '2025'
+                    },
+                    {
+                        title: '«Оқуға құштар мектеп» жобасы: «Бір отбасы — бір кітап»',
+                        desc: 'Сынып оқушылары мен ата-аналары арасындағы отбасылық кітап оқу марафоны.',
+                        year: '2024'
+                    }
+                ]
+            };
+
+            saveToStorage();
+            showWorkspace();
+            showToast('Демо үлгі сәтті жүктелді!');
+        }
+
+        // Экрандарды ауыстыру
+        function showOnboarding() {
+            document.getElementById('onboarding-screen').classList.remove('hidden');
+            document.getElementById('workspace-screen').classList.add('hidden');
+        }
+
+        function showWorkspace() {
+            document.getElementById('onboarding-screen').classList.add('hidden');
+            document.getElementById('workspace-screen').classList.remove('hidden');
+            populateFormInputs();
+            renderDynamicLists();
+            updateHeaderInfo();
+            renderPreview();
+            lucide.createIcons();
+        }
+
+        function resetToOnboarding() {
+            state.isInitialized = false;
+            saveToStorage();
+            document.getElementById('start-fullname').value = state.fullName || '';
+            document.getElementById('start-subject').value = state.subject || '';
+            showOnboarding();
+        }
+
+        // Режим ауыстыру: Редактор / Превью
+        function switchMode(mode) {
+            const editView = document.getElementById('editor-view');
+            const previewView = document.getElementById('preview-view');
+            const editBtn = document.getElementById('mode-edit-btn');
+            const prevBtn = document.getElementById('mode-preview-btn');
+
+            if (mode === 'edit') {
+                editView.classList.remove('hidden');
+                previewView.classList.add('hidden');
+                
+                editBtn.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-sky-900 shadow-sm flex items-center gap-1.5';
+                prevBtn.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+            } else {
+                renderPreview();
+                editView.classList.add('hidden');
+                previewView.classList.remove('hidden');
+
+                prevBtn.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm flex items-center gap-1.5';
+                editBtn.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            lucide.createIcons();
+        }
+
+        // Анкета бөлімдерінің (Tabs) ауысуы
+        function switchTab(index) {
+            currentTab = index;
+            const panels = document.querySelectorAll('.tab-panel');
+            const btns = document.querySelectorAll('.tab-btn');
+
+            panels.forEach((panel, i) => {
+                if (i === index) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            btns.forEach((btn, i) => {
+                const badge = btn.querySelector('span:first-child');
+                if (i === index) {
+                    btn.className = 'tab-btn active-tab flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-semibold transition-all whitespace-nowrap lg:whitespace-normal bg-sky-50 text-sky-900 border border-sky-200/60';
+                    badge.className = 'w-7 h-7 rounded-lg bg-sky-700 text-white flex items-center justify-center text-xs font-bold shrink-0';
+                } else {
+                    btn.className = 'tab-btn flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap lg:whitespace-normal border border-transparent';
+                    badge.className = 'w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Қарапайым өрістерді жаңарту
+        function updateField(el) {
+            const field = el.getAttribute('data-field');
+            state[field] = el.value;
+            saveToStorage();
+            if (field === 'fullName' || field === 'subject') {
+                updateHeaderInfo();
+            }
+        }
+
+        function updateHeaderInfo() {
+            document.getElementById('header-name').textContent = state.fullName || 'Мұғалім аты-жөні';
+            document.getElementById('header-subject').textContent = state.subject || 'Пән мұғалімі';
+        }
+
+        // Форма өрістеріне сақталған мәндерді қою
+        function populateFormInputs() {
+            document.querySelectorAll('[data-field]').forEach(el => {
+                const field = el.getAttribute('data-field');
+                if (state[field] !== undefined) {
+                    el.value = state[field];
+                }
+            });
+
+            // Фотосуретті көрсету
+            updatePhotoUI();
+        }
+
+        // Фотосурет жүктеу
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Сурет өлшемін оңтайландыру (LocalStorage толып қалмас үшін)
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 400;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    state.photo = canvas.toDataURL('image/jpeg', 0.85);
+                    saveToStorage(true);
+                    updatePhotoUI();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePhoto() {
+            state.photo = '';
+            saveToStorage(true);
+            updatePhotoUI();
+        }
+
+        function updatePhotoUI() {
+            const editImg = document.getElementById('edit-photo-preview');
+            const editPlaceholder = document.getElementById('edit-photo-placeholder');
+            const removeBtn = document.getElementById('remove-photo-btn');
+
+            if (state.photo) {
+                editImg.src = state.photo;
+                editImg.classList.remove('hidden');
+                editPlaceholder.classList.add('hidden');
+                removeBtn.classList.remove('hidden');
+            } else {
+                editImg.classList.add('hidden');
+                editPlaceholder.classList.remove('hidden');
+                removeBtn.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // ДИНАМИКАЛЫҚ ТІЗІМДЕР (ҚОСУ / ӨШІРУ / ӨҢДЕУ)
+        // ==========================================
+
+        function renderDynamicLists() {
+            renderCourses();
+            renderMethodical();
+            renderStudents();
+            renderAwards();
+            renderUpbringing();
+            lucide.createIcons();
+        }
+
+        // 1. Курстар
+        function addCourse(render = true) {
+            state.courses.push({ title: '', org: '', hours: '', year: '' });
+            saveToStorage();
+            if (render) { renderCourses(); lucide.createIcons(); }
+        }
+        function removeCourse(idx) {
+            state.courses.splice(idx, 1);
+            saveToStorage();
+            renderCourses();
+            lucide.createIcons();
+        }
+        function updateCourse(idx, key, val) {
+            state.courses[idx][key] = val;
+            saveToStorage();
+        }
+        function renderCourses() {
+            const container = document.getElementById('courses-list');
+            if (state.courses.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Әзірге курстар қосылмаған. «Курс қосу» батырмасын басыңыз.</p>`;
+                return;
+            }
+            container.innerHTML = state.courses.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 relative group">
+                    <button type="button" onclick="removeCourse(${idx})" title="Өшіру" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pr-7">
+                        <div class="sm:col-span-12">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Курс / Сертификат атауы</label>
+                            <input type="text" value="${escapeHtml(item.title)}" oninput="updateCourse(${idx}, 'title', this.value)" placeholder="Мысалы: Оқушылардың функционалдық сауаттылығын дамыту" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-6">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Өткізген мекеме</label>
+                            <input type="text" value="${escapeHtml(item.org)}" oninput="updateCourse(${idx}, 'org', this.value)" placeholder="«Өрлеу» БАҰО / ПШО" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Сағат саны</label>
+                            <input type="text" value="${escapeHtml(item.hours)}" oninput="updateCourse(${idx}, 'hours', this.value)" placeholder="80 сағат" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Жылы</label>
+                            <input type="text" value="${escapeHtml(item.year)}" oninput="updateCourse(${idx}, 'year', this.value)" placeholder="2025" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. Әдістемелік қоржын
+        function addMethodical(render = true) {
+            state.methodical.push({ type: 'Ашық сабақ (ҚМЖ)', title: '', desc: '', link: '' });
+            saveToStorage();
+            if (render) { renderMethodical(); lucide.createIcons(); }
+        }
+        function removeMethodical(idx) {
+            state.methodical.splice(idx, 1);
+            saveToStorage();
+            renderMethodical();
+            lucide.createIcons();
+        }
+        function updateMethodical(idx, key, val) {
+            state.methodical[idx][key] = val;
+            saveToStorage();
+        }
+        function renderMethodical() {
+            const container = document.getElementById('methodical-list');
+            if (state.methodical.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Әзірге әдістемелік материалдар қосылмаған.</p>`;
+                return;
+            }
+            container.innerHTML = state.methodical.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 relative">
+                    <button type="button" onclick="removeMethodical(${idx})" title="Өшіру" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pr-7">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Материал түрі</label>
+                            <select onchange="updateMethodical(${idx}, 'type', this.value)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                                <option value="Ашық сабақ (ҚМЖ)" ${item.type === 'Ашық сабақ (ҚМЖ)' ? 'selected' : ''}>Ашық сабақ (ҚМЖ)</option>
+                                <option value="Авторлық бағдарлама" ${item.type === 'Авторлық бағдарлама' ? 'selected' : ''}>Авторлық бағдарлама</option>
+                                <option value="Дидактикалық құрал" ${item.type === 'Дидактикалық құрал' ? 'selected' : ''}>Дидактикалық құрал</option>
+                                <option value="Ғылыми-әдістемелік мақала" ${item.type === 'Ғылыми-әдістемелік мақала' ? 'selected' : ''}>Ғылыми-әдістемелік мақала</option>
+                                <option value="Цифрлық ресурс / Ойын" ${item.type === 'Цифрлық ресурс / Ойын' ? 'selected' : ''}>Цифрлық ресурс / Ойын</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Тақырыбы (Пәні, сыныбы)</label>
+                            <input type="text" value="${escapeHtml(item.title)}" oninput="updateMethodical(${idx}, 'title', this.value)" placeholder="Мысалы: «Сөз таптары» (Қазақ тілі, 4-сынып)" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-12">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Қысқаша сипаттамасы</label>
+                            <textarea rows="2" oninput="updateMethodical(${idx}, 'desc', this.value)" placeholder="Сабақтың ерекшелігі, қолданылған әдістер мен нәтижесі..." class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">${escapeHtml(item.desc)}</textarea>
+                        </div>
+                        <div class="sm:col-span-12">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Сілтеме (Google Drive / Wordwall / YouTube — міндетті емес)</label>
+                            <input type="url" value="${escapeHtml(item.link)}" oninput="updateMethodical(${idx}, 'link', this.value)" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. Оқушылар жетістігі
+        function addStudentAchievement(render = true) {
+            state.students.push({ studentName: '', competition: '', result: '', year: '' });
+            saveToStorage();
+            if (render) { renderStudents(); lucide.createIcons(); }
+        }
+        function removeStudentAchievement(idx) {
+            state.students.splice(idx, 1);
+            saveToStorage();
+            renderStudents();
+            lucide.createIcons();
+        }
+        function updateStudent(idx, key, val) {
+            state.students[idx][key] = val;
+            saveToStorage();
+        }
+        function renderStudents() {
+            const container = document.getElementById('students-list');
+            if (state.students.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Оқушылар жетістігі әзірге қосылмаған.</p>`;
+                return;
+            }
+            container.innerHTML = state.students.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 relative">
+                    <button type="button" onclick="removeStudentAchievement(${idx})" title="Өшіру" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pr-7">
+                        <div class="sm:col-span-6">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Оқушының аты-жөні, сыныбы</label>
+                            <input type="text" value="${escapeHtml(item.studentName)}" oninput="updateStudent(${idx}, 'studentName', this.value)" placeholder="Мысалы: Болатұлы Арман (4 «А»)" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-6">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Олимпиада / Байқау атауы</label>
+                            <input type="text" value="${escapeHtml(item.competition)}" oninput="updateStudent(${idx}, 'competition', this.value)" placeholder="«Зерде» ғылыми жобалар байқауы" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Нәтижесі / Жүлделі орны</label>
+                            <input type="text" value="${escapeHtml(item.result)}" oninput="updateStudent(${idx}, 'result', this.value)" placeholder="I орын (Облыстық кезең)" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Жылы</label>
+                            <input type="text" value="${escapeHtml(item.year)}" oninput="updateStudent(${idx}, 'year', this.value)" placeholder="2025" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 4. Мұғалім марапаттары
+        function addTeacherAward(render = true) {
+            state.awards.push({ title: '', issuer: '', result: '', year: '' });
+            saveToStorage();
+            if (render) { renderAwards(); lucide.createIcons(); }
+        }
+        function removeTeacherAward(idx) {
+            state.awards.splice(idx, 1);
+            saveToStorage();
+            renderAwards();
+            lucide.createIcons();
+        }
+        function updateAward(idx, key, val) {
+            state.awards[idx][key] = val;
+            saveToStorage();
+        }
+        function renderAwards() {
+            const container = document.getElementById('awards-list');
+            if (state.awards.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Марапаттар әзірге қосылмаған.</p>`;
+                return;
+            }
+            container.innerHTML = state.awards.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 relative">
+                    <button type="button" onclick="removeTeacherAward(${idx})" title="Өшіру" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pr-7">
+                        <div class="sm:col-span-12">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Марапат / Байқау атауы</label>
+                            <input type="text" value="${escapeHtml(item.title)}" oninput="updateAward(${idx}, 'title', this.value)" placeholder="Мысалы: «Педагогикалық идеялар панорамасы» байқауы" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-6">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Берген мекеме</label>
+                            <input type="text" value="${escapeHtml(item.issuer)}" oninput="updateAward(${idx}, 'issuer', this.value)" placeholder="ҚР Оқу-ағарту министрлігі / Білім бөлімі" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Дәрежесі / Орны</label>
+                            <input type="text" value="${escapeHtml(item.result)}" oninput="updateAward(${idx}, 'result', this.value)" placeholder="Құрмет грамотасы / II орын" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Жылы</label>
+                            <input type="text" value="${escapeHtml(item.year)}" oninput="updateAward(${idx}, 'year', this.value)" placeholder="2025" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 5. Тәрбие жұмысы
+        function addUpbringing(render = true) {
+            state.upbringing.push({ title: '', desc: '', year: '' });
+            saveToStorage();
+            if (render) { renderUpbringing(); lucide.createIcons(); }
+        }
+        function removeUpbringing(idx) {
+            state.upbringing.splice(idx, 1);
+            saveToStorage();
+            renderUpbringing();
+            lucide.createIcons();
+        }
+        function updateUpbringing(idx, key, val) {
+            state.upbringing[idx][key] = val;
+            saveToStorage();
+        }
+        function renderUpbringing() {
+            const container = document.getElementById('upbringing-list');
+            if (state.upbringing.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Тәрбиелік іс-шаралар әзірге қосылмаған.</p>`;
+                return;
+            }
+            container.innerHTML = state.upbringing.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 relative">
+                    <button type="button" onclick="removeUpbringing(${idx})" title="Өшіру" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pr-7">
+                        <div class="sm:col-span-9">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Тәрбие сағаты / Іс-шара атауы</label>
+                            <input type="text" value="${escapeHtml(item.title)}" oninput="updateUpbringing(${idx}, 'title', this.value)" placeholder="Мысалы: «Адал азамат — ел тірегі» сынып сағаты" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Жылы</label>
+                            <input type="text" value="${escapeHtml(item.year)}" oninput="updateUpbringing(${idx}, 'year', this.value)" placeholder="2025" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                        <div class="sm:col-span-12">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Қысқаша мазмұны мен нәтижесі</label>
+                            <input type="text" value="${escapeHtml(item.desc)}" oninput="updateUpbringing(${idx}, 'desc', this.value)" placeholder="Оқушылар мен ата-аналардың белсенділігі туралы..." class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // ДАЙЫН ПОРТФОЛИОНЫ (PREVIEW) ҚҰРАСТЫРУ
+        // ==========================================
+        function renderPreview() {
+            // Визитка
+            document.getElementById('prev-fullname').textContent = state.fullName || 'Мұғалімнің аты-жөні';
+            document.getElementById('prev-subject').textContent = state.subject || 'Пән мұғалімі';
+            document.getElementById('prev-category').textContent = state.category || 'Педагог';
+            
+            const credoBox = document.getElementById('prev-credo-box');
+            if (state.credo && state.credo.trim()) {
+                credoBox.classList.remove('hidden');
+                document.getElementById('prev-credo').textContent = state.credo;
+            } else {
+                credoBox.classList.add('hidden');
+            }
+
+            // Фото
+            const prevImg = document.getElementById('prev-photo');
+            const prevIcon = document.getElementById('prev-photo-icon');
+            if (state.photo) {
+                prevImg.src = state.photo;
+                prevImg.classList.remove('hidden');
+                prevIcon.classList.add('hidden');
+            } else {
+                prevImg.classList.add('hidden');
+                prevIcon.classList.remove('hidden');
+            }
+
+            // Негізгі мәліметтер
+            document.getElementById('prev-workplace').textContent = state.workplace || 'Көрсетілмеген';
+            document.getElementById('prev-experience').textContent = state.experience || 'Көрсетілмеген';
+            document.getElementById('prev-city').textContent = state.city || 'Көрсетілмеген';
+            document.getElementById('prev-contact').textContent = state.contact || 'Көрсетілмеген';
+            document.getElementById('prev-education').textContent = state.education || 'Көрсетілмеген';
+            
+            const bioWrapper = document.getElementById('prev-bio-wrapper');
+            if (state.bio && state.bio.trim()) {
+                bioWrapper.classList.remove('hidden');
+                document.getElementById('prev-bio').textContent = state.bio;
+            } else {
+                bioWrapper.classList.add('hidden');
+            }
+
+            // Өзін-өзі жетілдіру
+            const siBox = document.getElementById('prev-self-improvement');
+            if (state.selfImprovementTopic && state.selfImprovementTopic.trim()) {
+                siBox.classList.remove('hidden');
+                document.getElementById('prev-si-topic').textContent = state.selfImprovementTopic;
+                document.getElementById('prev-si-goal').textContent = state.selfImprovementGoal || '';
+            } else {
+                siBox.classList.add('hidden');
+            }
+
+            // Курстар
+            const validCourses = state.courses.filter(c => c.title.trim());
+            const coursesEl = document.getElementById('prev-courses-container');
+            if (validCourses.length > 0) {
+                coursesEl.innerHTML = validCourses.map(c => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(c.title)}</h4>
+                            <p class="text-xs text-slate-500">${escapeHtml(c.org)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${c.hours ? `<span class="px-2.5 py-1 rounded-lg bg-sky-100/70 text-sky-900 text-xs font-semibold">${escapeHtml(c.hours)}</span>` : ''}
+                            ${c.year ? `<span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-semibold">${escapeHtml(c.year)} ж.</span>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                coursesEl.innerHTML = `<p class="text-xs text-slate-400 italic">Біліктілікті арттыру курстары енгізілмеген.</p>`;
+            }
+
+            // Әдістемелік қоржын
+            const validMethodical = state.methodical.filter(m => m.title.trim());
+            const methEl = document.getElementById('prev-methodical-container');
+            if (validMethodical.length > 0) {
+                methEl.innerHTML = validMethodical.map(m => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold mb-2">${escapeHtml(m.type)}</span>
+                            <h4 class="text-sm font-bold text-slate-900 mb-1.5">${escapeHtml(m.title)}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(m.desc)}</p>
+                        </div>
+                        ${m.link ? `
+                            <a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-900 mt-auto">
+                                <span>Материалды ашу</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } else {
+                methEl.innerHTML = `<p class="text-xs text-slate-400 italic col-span-2">Әдістемелік әзірлемелер енгізілмеген.</p>`;
+            }
+
+            // Білім сапасы және Оқушылар жетістігі
+            document.getElementById('prev-quality').textContent = state.qualityPercent || '—';
+            document.getElementById('prev-progress').textContent = state.progressPercent || '—';
+
+            const validStudents = state.students.filter(s => s.studentName.trim() || s.competition.trim());
+            const studEl = document.getElementById('prev-students-container');
+            if (validStudents.length > 0) {
+                studEl.innerHTML = validStudents.map(s => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-amber-50/40 border border-amber-100">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(s.studentName)}</h4>
+                            <p class="text-xs text-slate-600">${escapeHtml(s.competition)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${s.result ? `<span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold">${escapeHtml(s.result)}</span>` : ''}
+                            ${s.year ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(s.year)}</span>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                studEl.innerHTML = `<p class="text-xs text-slate-400 italic">Оқушылар жетістігі енгізілмеген.</p>`;
+            }
+
+            // Мұғалім марапаттары
+            const validAwards = state.awards.filter(a => a.title.trim());
+            const awardsEl = document.getElementById('prev-awards-container');
+            if (validAwards.length > 0) {
+                awardsEl.innerHTML = validAwards.map(a => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-bold text-sky-800">${escapeHtml(a.result)}</span>
+                            <span class="text-xs text-slate-400">${escapeHtml(a.year)}</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900 mb-0.5">${escapeHtml(a.title)}</h4>
+                        <p class="text-xs text-slate-500">${escapeHtml(a.issuer)}</p>
+                    </div>
+                `).join('');
+            } else {
+                awardsEl.innerHTML = `<p class="text-xs text-slate-400 italic">Марапаттар енгізілмеген.</p>`;
+            }
+
+            // Тәрбие жұмысы
+            const validUpbringing = state.upbringing.filter(u => u.title.trim());
+            const upbEl = document.getElementById('prev-upbringing-container');
+            if (validUpbringing.length > 0) {
+                upbEl.innerHTML = validUpbringing.map(u => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(u.title)}</h4>
+                            <span class="text-xs text-slate-400 shrink-0">${escapeHtml(u.year)}</span>
+                        </div>
+                        <p class="text-xs text-slate-600">${escapeHtml(u.desc)}</p>
+                    </div>
+                `).join('');
+            } else {
+                upbEl.innerHTML = `<p class="text-xs text-slate-400 italic">Тәрбиелік іс-шаралар енгізілмеген.</p>`;
+            }
+
+            document.getElementById('prev-date').textContent = new Date().getFullYear() + ' жыл';
+            lucide.createIcons();
+        }
+
+        // XSS қауіпсіздігі үшін мәтінді тазарту
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
